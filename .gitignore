@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Editors
+.vscode/
+.idea/
+
+# Project-specific
+wandb/
+logs/
+analysis_output/
+
+# OS
+.DS_Store
+Thumbs.db

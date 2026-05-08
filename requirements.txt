@@ -1,0 +1,21 @@
+# Core dependencies
+numpy>=1.24.0
+pandas>=1.5.0,<2.4.0
+matplotlib>=3.7.0
+scipy>=1.10.0
+scikit-learn>=1.3.0
+statsmodels>=0.14.0
+joblib>=1.3.0
+tqdm>=4.65.0
+dill>=0.3.6
+pingouin>=0.5.3
+plotly>=5.15.0
+kaleido==0.1.0.post1
+
+# ML and Explainable AI
+torch>=2.0.0
+shap>=0.42.0
+dice-ml>=0.11
+
+# Experiment tracking (required due to import)
+wandb
