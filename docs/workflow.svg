@@ -1,101 +1,93 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 510" preserveAspectRatio="xMidYMid meet" font-family="Carlito, 'Liberation Sans', 'Helvetica', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 555" preserveAspectRatio="xMidYMid meet" font-family="Carlito, 'Liberation Sans', 'Helvetica', sans-serif">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#345"/>
     </marker>
-    <marker id="arrow-light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#789"/>
-    </marker>
     <style>
       .step-box { fill: #f6f8fa; stroke: #345; stroke-width: 1.5; }
       .step-box-sub { fill: #eef4f8; stroke: #789; stroke-width: 1; }
-      .step-num { font-size: 13px; font-weight: bold; fill: #234; }
-      .step-title { font-size: 13px; font-weight: bold; fill: #222; }
-      .step-script { font-family: 'Liberation Mono', 'DejaVu Sans Mono', monospace; font-size: 10px; fill: #444; }
-      .step-note { font-size: 10px; fill: #666; font-style: italic; }
-      .arrow-line { fill: none; stroke: #345; stroke-width: 1.5; }
-      .arrow-line-light { fill: none; stroke: #789; stroke-width: 1; stroke-dasharray: 3,3; }
-      .substep-bracket { fill: none; stroke: #789; stroke-width: 1; }
+      .step-num { font-size: 17px; font-weight: bold; fill: #234; }
+      .step-title { font-size: 16px; font-weight: bold; fill: #222; }
+      .step-script { font-family: 'Liberation Mono', 'DejaVu Sans Mono', monospace; font-size: 13px; fill: #444; }
+      .step-note { font-size: 13px; fill: #666; font-style: italic; }
+      .arrow-line { fill: none; stroke: #345; stroke-width: 1.8; }
     </style>
   </defs>
 
   <!-- Top row: Steps 1, 2, 3 -->
 
   <!-- Step 1: Data Analysis -->
-  <rect class="step-box" x="20" y="40" width="200" height="90" rx="6"/>
-  <text x="120" y="62" text-anchor="middle" class="step-num">1. Data Analysis</text>
-  <text x="120" y="84" text-anchor="middle" class="step-script">analysis_anova.py</text>
-  <text x="120" y="100" text-anchor="middle" class="step-script">analysis_vif_ci.py</text>
-  <text x="120" y="120" text-anchor="middle" class="step-note">ANOVA · VIF · CI</text>
+  <rect class="step-box" x="15" y="40" width="220" height="115" rx="8"/>
+  <text x="125" y="68" text-anchor="middle" class="step-num">1. Data Analysis</text>
+  <text x="125" y="95" text-anchor="middle" class="step-script">analysis_anova.py</text>
+  <text x="125" y="115" text-anchor="middle" class="step-script">analysis_vif_ci.py</text>
+  <text x="125" y="140" text-anchor="middle" class="step-note">ANOVA · VIF · CI</text>
 
   <!-- Arrow 1 → 2 -->
-  <path class="arrow-line" d="M 220 85 L 250 85" marker-end="url(#arrow)"/>
+  <path class="arrow-line" d="M 235 97 L 254 97" marker-end="url(#arrow)"/>
 
   <!-- Step 2: Training -->
-  <rect class="step-box" x="250" y="40" width="200" height="90" rx="6"/>
-  <text x="350" y="62" text-anchor="middle" class="step-num">2. Training</text>
-  <text x="350" y="84" text-anchor="middle" class="step-script">rnn_torch.py train</text>
-  <text x="350" y="120" text-anchor="middle" class="step-note">produces model checkpoint</text>
+  <rect class="step-box" x="254" y="40" width="212" height="115" rx="8"/>
+  <text x="360" y="68" text-anchor="middle" class="step-num">2. Training</text>
+  <text x="360" y="98" text-anchor="middle" class="step-script">rnn_torch.py train</text>
+  <text x="360" y="140" text-anchor="middle" class="step-note">produces model checkpoint</text>
 
   <!-- Arrow 2 → 3 -->
-  <path class="arrow-line" d="M 450 85 L 480 85" marker-end="url(#arrow)"/>
+  <path class="arrow-line" d="M 466 97 L 485 97" marker-end="url(#arrow)"/>
 
   <!-- Step 3: Evaluation -->
-  <rect class="step-box" x="480" y="40" width="200" height="90" rx="6"/>
-  <text x="580" y="62" text-anchor="middle" class="step-num">3. Evaluation</text>
-  <text x="580" y="84" text-anchor="middle" class="step-script">rnn_torch.py eval</text>
-  <text x="580" y="120" text-anchor="middle" class="step-note">quick check at default τ = 0.5</text>
+  <rect class="step-box" x="485" y="40" width="220" height="115" rx="8"/>
+  <text x="595" y="68" text-anchor="middle" class="step-num">3. Evaluation</text>
+  <text x="595" y="98" text-anchor="middle" class="step-script">rnn_torch.py eval</text>
+  <text x="595" y="140" text-anchor="middle" class="step-note">quick check at default τ = 0.5</text>
 
-  <!-- Arrow 3 → 4 (down then left, into Step 4 box on row 2) -->
-  <path class="arrow-line" d="M 580 130 L 580 175 L 580 200" marker-end="url(#arrow)"/>
+  <!-- Arrow 3 → 4 (down into Step 4 box) -->
+  <path class="arrow-line" d="M 595 155 L 595 200" marker-end="url(#arrow)"/>
 
   <!-- Step 4 box (wide, contains 4a and 4b) -->
-  <rect class="step-box" x="280" y="200" width="600" height="135" rx="6"/>
-  <text x="580" y="222" text-anchor="middle" class="step-num">4. Operating-point selection</text>
-  <text x="580" y="240" text-anchor="middle" class="step-script">eval_metrics_by_prefix_fail_positive.py</text>
+  <rect class="step-box" x="135" y="200" width="570" height="160" rx="8"/>
+  <text x="420" y="226" text-anchor="middle" class="step-num">4. Operating-point selection</text>
+  <text x="420" y="248" text-anchor="middle" class="step-script">eval_metrics_by_prefix_fail_positive.py</text>
 
   <!-- Step 4a -->
-  <rect class="step-box-sub" x="300" y="252" width="265" height="72" rx="4"/>
-  <text x="432" y="270" text-anchor="middle" class="step-title">4a. Anchor-prefix selection</text>
-  <text x="432" y="287" text-anchor="middle" class="step-note">from training-AUC saturation</text>
-  <text x="432" y="304" text-anchor="middle" class="step-script">--plot_auc_by_prefix</text>
-  <text x="432" y="318" text-anchor="middle" class="step-script">--auc_saturation_fraction 0.99</text>
+  <rect class="step-box-sub" x="155" y="263" width="260" height="85" rx="6"/>
+  <text x="285" y="284" text-anchor="middle" class="step-title">4a. Anchor-prefix selection</text>
+  <text x="285" y="303" text-anchor="middle" class="step-note">from training-AUC saturation</text>
+  <text x="285" y="324" text-anchor="middle" class="step-script">--plot_auc_by_prefix</text>
+  <text x="285" y="342" text-anchor="middle" class="step-script">--auc_saturation_fraction 0.99</text>
 
   <!-- Arrow 4a → 4b -->
-  <path class="arrow-line" d="M 565 288 L 595 288" marker-end="url(#arrow)"/>
+  <path class="arrow-line" d="M 415 305 L 442 305" marker-end="url(#arrow)"/>
 
   <!-- Step 4b -->
-  <rect class="step-box-sub" x="595" y="252" width="265" height="72" rx="4"/>
-  <text x="727" y="270" text-anchor="middle" class="step-title">4b. Threshold selection</text>
-  <text x="727" y="287" text-anchor="middle" class="step-note">at the anchor prefix on validation</text>
-  <text x="727" y="304" text-anchor="middle" class="step-script">--plot_threshold_selection</text>
-  <text x="727" y="318" text-anchor="middle" class="step-script">--selection_rule target_based</text>
+  <rect class="step-box-sub" x="442" y="263" width="248" height="85" rx="6"/>
+  <text x="566" y="284" text-anchor="middle" class="step-title">4b. Threshold selection</text>
+  <text x="566" y="303" text-anchor="middle" class="step-note">at the anchor prefix on validation</text>
+  <text x="566" y="324" text-anchor="middle" class="step-script">--plot_threshold_selection</text>
+  <text x="566" y="342" text-anchor="middle" class="step-script">--selection_rule target_based</text>
 
   <!-- Arrow 4 → 5 (left and down) -->
-  <path class="arrow-line" d="M 280 280 L 200 280 L 200 360 L 200 380" marker-end="url(#arrow)"/>
+  <path class="arrow-line" d="M 135 295 L 90 295 L 90 380" marker-end="url(#arrow)"/>
 
   <!-- Step 5: Generating Explanations -->
-  <rect class="step-box" x="20" y="380" width="320" height="105" rx="6"/>
-  <text x="180" y="402" text-anchor="middle" class="step-num">5. Generating Explanations</text>
-  <text x="180" y="424" text-anchor="middle" class="step-script">rnn_torch.py explain_shap</text>
-  <text x="180" y="440" text-anchor="middle" class="step-script">rnn_torch.py explain_cf --pred_threshold &lt;τ&gt;</text>
-  <text x="180" y="462" text-anchor="middle" class="step-note">Gradient SHAP and DiCE</text>
-  <text x="180" y="476" text-anchor="middle" class="step-note">at the anchor prefix</text>
+  <rect class="step-box" x="15" y="380" width="320" height="155" rx="8"/>
+  <text x="175" y="412" text-anchor="middle" class="step-num">5. Generating Explanations</text>
+  <text x="175" y="446" text-anchor="middle" class="step-script">rnn_torch.py explain_shap</text>
+  <text x="175" y="468" text-anchor="middle" class="step-script">rnn_torch.py explain_cf</text>
+  <text x="175" y="500" text-anchor="middle" class="step-note">Gradient SHAP and DiCE,</text>
+  <text x="175" y="519" text-anchor="middle" class="step-note">at anchor prefix, threshold &lt;τ&gt;</text>
 
   <!-- Arrow 5 → 6 -->
-  <path class="arrow-line" d="M 340 432 L 370 432" marker-end="url(#arrow)"/>
+  <path class="arrow-line" d="M 335 458 L 354 458" marker-end="url(#arrow)"/>
 
   <!-- Step 6: Post-explanation Analysis -->
-  <rect class="step-box" x="370" y="380" width="490" height="105" rx="6"/>
-  <text x="615" y="402" text-anchor="middle" class="step-num">6. Post-explanation Analysis</text>
-  <text x="615" y="421" text-anchor="middle" class="step-script">parse_shap_output · parse_cf_output</text>
-  <text x="615" y="436" text-anchor="middle" class="step-script">ranks_shap · ranks_cf · plot_feature_importance</text>
-  <text x="615" y="451" text-anchor="middle" class="step-script">num_features_to_global_imp_rank · compute_disagreement</text>
-  <text x="615" y="473" text-anchor="middle" class="step-note">FA / RA / RC: agreement within and across SHAP and DiCE</text>
-
-  <!-- Caption -->
-  <text x="440" y="520" text-anchor="middle" font-size="11" fill="#555" font-style="italic">
-    Six-step pipeline. Steps 4a → 4b reproduce the article's anchor-prefix-then-threshold operating-point selection.
-  </text>
+  <rect class="step-box" x="354" y="380" width="356" height="155" rx="8"/>
+  <text x="532" y="408" text-anchor="middle" class="step-num">6. Post-explanation Analysis</text>
+  <text x="532" y="430" text-anchor="middle" class="step-script">parse_shap_output · parse_cf_output</text>
+  <text x="532" y="448" text-anchor="middle" class="step-script">ranks_shap · ranks_cf</text>
+  <text x="532" y="466" text-anchor="middle" class="step-script">plot_feature_importance</text>
+  <text x="532" y="484" text-anchor="middle" class="step-script">num_features_to_global_imp_rank</text>
+  <text x="532" y="502" text-anchor="middle" class="step-script">compute_disagreement</text>
+  <text x="532" y="525" text-anchor="middle" class="step-note">FA / RA / RC: agreement within and across SHAP and DiCE</text>
 </svg>
