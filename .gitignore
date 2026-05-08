@@ -13,6 +13,12 @@ wandb/
 logs/
 analysis_output/
 
+# Images
+images/
+
 # OS
 .DS_Store
 Thumbs.db
+
+# Git Ignore File
+./.gitignore
