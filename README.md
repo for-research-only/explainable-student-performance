@@ -2,9 +2,17 @@
 
 This project implements a Gated Recurrent Unit (GRU) model to predict student success early in a foundational Data Structures and Algorithms course. The system combines two explainable-AI methods — Gradient SHAP and Diverse Counterfactual Explanations (DiCE) — to identify the assessments that most influence course-level outcomes, supporting timely educational intervention. Model selection uses Gompertz curves fitted to per-prefix accuracy trajectories. This repository is a demonstration.
 
+## Workflow at a glance
+
+![Six-step workflow: Data Analysis, Training, Evaluation, Operating-point selection (4a Anchor-prefix selection from training-AUC saturation, 4b Threshold selection at the anchor prefix on the validation set), Generating Explanations, Post-explanation Analysis](docs/workflow.svg)
+
+The six numbered steps below correspond to the boxes in the diagram. Step 4 implements the article's anchor-prefix-then-threshold operating-point selection (Sections 2.2.3–2.2.4): the anchor prefix is read off the training-AUC saturation point (Step 4a), and the decision threshold is then chosen at that anchor prefix on the validation set under a specificity-floor rule (Step 4b). Step 6 reads the SHAP and DiCE outputs produced in Step 5 and computes feature-agreement / rank-correlation / rank-agreement metrics within and across the two explanation methods.
+
 ## Important Notes
 
-- **Synthesized data.** Original course data is protected. We ship synthesized data that does not preserve the original distributions; all scripts are for demonstration purposes.
+- **Synthesized data — important.** The original course data is protected and is not redistributed. The data shipped in this repository is synthesized and **does not preserve the statistical characteristics of the original data** — feature distributions, inter-feature correlations, class balance, and the relationship between features and student outcomes are all different. The data exists solely to allow the code to run end-to-end as a demonstration.
+
+  **Do not** use results computed on the synthesized data to draw conclusions about model performance, feature importance, or student behaviour. Numbers produced here will not match the article and should not be cited.
 - **No model checkpoints ship with this repository.** Users train their own model with Step 2 of the workflow before running evaluation (Step 3), operating-point selection (Step 4), or explanation generation (Step 5). Numbers from such a run will not match those reported in the article — the article was trained on protected data that is not redistributable — but the procedure is identical.
 - **Pre-computed explanations are shipped.** The `explanations/shap/_2025_02_06_23_58_49.992344/` and `explanations/cf/_2025_02_06_23_58_49.992344/` folders contain SHAP and DiCE outputs generated from the real-data model. They are sufficient on their own for the post-explanation analysis in Step 6 (which reads JSON/CSV files of importance scores, not the model itself). The corresponding model checkpoint is not redistributable, so explanations cannot be regenerated against it; the shipped files are the canonical record.
 
