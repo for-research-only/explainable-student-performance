@@ -13,8 +13,7 @@ The six numbered steps below correspond to the boxes in the diagram. Step 4 impl
 - **Synthesized data — important.** The original course data is protected and is not redistributed. The data shipped in this repository is synthesized and **does not preserve the statistical characteristics of the original data** — feature distributions, inter-feature correlations, class balance, and the relationship between features and student outcomes are all different. The data exists solely to allow the code to run end-to-end as a demonstration.
 
   **Do not** use results computed on the synthesized data to draw conclusions about model performance, feature importance, or student behaviour. Numbers produced here will not match the article and should not be cited.
-- **No model checkpoints ship with this repository.** Users train their own model with Step 2 of the workflow before running evaluation (Step 3), operating-point selection (Step 4), or explanation generation (Step 5). Numbers from such a run will not match those reported in the article — the article was trained on protected data that is not redistributable — but the procedure is identical.
-- **Pre-computed explanations are shipped.** The `explanations/shap/_2025_02_06_23_58_49.992344/` and `explanations/cf/_2025_02_06_23_58_49.992344/` folders contain SHAP and DiCE outputs generated from the real-data model. They are sufficient on their own for the post-explanation analysis in Step 6 (which reads JSON/CSV files of importance scores, not the model itself). The corresponding model checkpoint is not redistributable, so explanations cannot be regenerated against it; the shipped files are the canonical record.
+- **Neither trained model checkpoints nor pre-computed explanations ship with this repository.** The article's model was trained on protected student data that cannot be redistributed, and the same restriction applies to artefacts derived from it (model checkpoints and the SHAP/DiCE outputs they generate). To run the workflow end-to-end on the synthesized data, users train their own model in Step 2 and proceed through evaluation (Step 3), operating-point selection (Step 4), explanation generation (Step 5), and post-explanation analysis (Step 6) using the resulting timestamp. The procedure is identical to the article's; the numbers will not be.
 
 ## Library Acknowledgments
 
@@ -41,55 +40,56 @@ Python 3.x with PyTorch, scikit-learn, pandas, numpy, scipy, matplotlib, plotly,
 ## Directory Structure
 
 ```
-student_performance/
-├── config.py                          # Global settings (paths, seed, defaults, API keys)
-├── hyperparameters.py                 # Hyperparameter definitions
-├── rnncell.py                         # Custom RNN cell
-├── rnn_torch.py                       # CLI: train, eval, explain_shap, explain_cf
-├── base_experiment.py                 # Base experiment class
-├── experiment.py                      # Main experiment class
-├── load_data.py                       # Data loading
-├── mydatasets.py                      # Dataset management
-├── preprocessing.py                   # Preprocessing & feature engineering
-├── explain.py                         # SHAP utilities and plotting
-├── utils.py                           # General utilities
-├── eval_metrics_by_prefix_fail_positive.py  # Per-prefix metrics, AUC/saturation, threshold selection
-├── test_thresholded_rnn.py            # Unit tests for ThresholdedRNN wrapper
+├── config.py
+├── hyperparameters.py
+├── rnncell.py
+├── rnn_torch.py
+├── base_experiment.py
+├── experiment.py
+├── load_data.py
+├── mydatasets.py
+├── preprocessing.py
+├── explain.py
+├── utils.py
+├── eval_metrics_by_prefix_fail_positive.py
+├── test_thresholded_rnn.py
 ├── __init__.py
 ├── requirements.txt
 │
+├── docs/
 ├── data_analysis/
 │   ├── __init__.py
-│   ├── analysis_anova.py              # Mixed-effects ANOVA across semesters
-│   └── analysis_vif_ci.py             # Variance Inflation Factor & Condition Index
+│   ├── analysis_anova.py
+│   └── analysis_vif_ci.py
 │
 ├── result_analysis/
 │   ├── __init__.py
-│   ├── config.py                      # local config used by the result-analysis scripts
-│   ├── parse_shap_output.py           # Aggregate raw SHAP CSVs
-│   ├── parse_cf_output.py             # Aggregate raw counterfactual outputs
-│   ├── ranks_shap.py                  # Build SHAP feature-rank tables
-│   ├── ranks_cf.py                    # Build counterfactual feature-rank tables
-│   ├── num_features_to_global_imp_rank.py   # Rank-change analysis across prefixes
-│   ├── plot_feature_importance.py     # Interactive Plotly rank plots
-│   ├── compute_disagreement.py        # FA / RA / RC across and within methods
-│   └── images/                        # Disagreement plots written here
+│   ├── config.py
+│   ├── parse_shap_output.py
+│   ├── parse_cf_output.py
+│   ├── ranks_shap.py
+│   ├── ranks_cf.py
+│   ├── num_features_to_global_imp_rank.py
+│   ├── plot_feature_importance.py
+│   ├── compute_disagreement.py
+│   └── images/
 │
-├── data/                              # Synthesized datasets (CSV/XLSX/PKL)
-├── models/rnn/<TIMESTAMP>/            # Trained model checkpoints (model_*.pth) — populated by Step 2 training
+├── data/
+├── models/rnn/<TIMESTAMP>/
 ├── explanations/
-│   ├── shap/<TIMESTAMP>/              # SHAP outputs and aggregated rankings; ships with _2025_02_06_23_58_49.992344
-│   │   ├── output/                    # parse_shap_output.py results
-│   │   └── ranks/                     # ranks_shap.py results
-│   └── cf/<TIMESTAMP>/                # Counterfactual outputs and rankings; ships with _2025_02_06_23_58_49.992344
-│       ├── output/                    # parse_cf_output.py results
-│       └── ranks/                     # ranks_cf.py results
-├── images/                            # General plot outputs
-├── logs/                              # Training and experiment logs
-└── analysis_output/                   # ANOVA, VIF, and eval_metrics_by_prefix_fail_positive outputs
+│   ├── shap/<TIMESTAMP>/
+│   │   ├── output/
+│   │   └── ranks/
+│   └── cf/<TIMESTAMP>/
+│       ├── output/
+│       └── ranks/
+├── images/
+├── logs/
+├── wandb/
+└── analysis_output/
 ```
 
-Each experiment run is identified by a timestamp; explanations and post-analysis scripts use the timestamp to locate the matching model.
+Each experiment run is identified by a timestamp; explanations and post-analysis scripts use the timestamp to locate the matching model. The `data/` directory ships with synthesized data; `models/`, `explanations/`, `images/`, `logs/`, `wandb/`, and `analysis_output/` are populated by the workflow steps. See Core Components below for file-level descriptions.
 
 ## Core Components
 
@@ -378,11 +378,11 @@ python rnn_torch.py explain_cf  --model_timestamp <YOUR_TIMESTAMP> --prefix_leng
 
 `explain_cf` is computationally expensive on the full test set; pass `--test_size_limit 2` for a fast smoke test.
 
-> **Note on the shipped explanations.** The folders `explanations/shap/_2025_02_06_23_58_49.992344/` and `explanations/cf/_2025_02_06_23_58_49.992344/` ship with the repository and were generated from the article's real-data model, which is not redistributable. The matching model checkpoint is therefore not available, so these explanations cannot be regenerated by Step 5. They serve as the canonical input for Step 6 (Post-explanation Analysis); leave them untouched. Step 5 produces explanations under whatever `<YOUR_TIMESTAMP>` corresponds to the model you trained in Step 2, in a separate folder.
+> **Note.** Step 5 writes outputs under `explanations/shap/<YOUR_TIMESTAMP>/` and `explanations/cf/<YOUR_TIMESTAMP>/`, where `<YOUR_TIMESTAMP>` matches the model trained in Step 2. These folders are the inputs to Step 6.
 
 ### 6. Post-explanation Analysis
 
-The default `--timestamp` for every script below is `_2025_02_06_23_58_49.992344`. Convention: `--flag_for_shap` selects the SHAP branch; omitting it selects the counterfactual branch. Run in this order:
+Pass `--timestamp <YOUR_TIMESTAMP>` to every script below, using the timestamp of the model trained in Step 2 (and explained in Step 5). The scripts retain a hard-coded default of `_2025_02_06_23_58_49.992344` from earlier development, which no longer points to anything shipped — passing `--timestamp` explicitly is required. Convention: `--flag_for_shap` selects the SHAP branch; omitting it selects the counterfactual branch. Run in this order:
 
 ```bash
 # 6.1 Parse SHAP outputs (independent)
